@@ -102,10 +102,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
    </nav>
   </header>
   <div id="map">
-   <button class="zone" data-zone="wash" style="left:18%;top:57%"><span class="marker"></span><span>洗手・備水</span></button>
-   <button class="zone" data-zone="dental" style="left:40%;top:43%"><span class="marker"></span><span>口腔清潔</span></button>
-   <button class="zone" data-zone="bath" style="left:66%;top:55%"><span class="marker"></span><span>嬰兒沐浴</span></button>
-   <button class="zone" data-zone="toddler" style="left:83%;top:72%"><span class="marker"></span><span>幼兒刷牙</span></button>
+   <button class="zone" data-zone="wash" style="left:18%;top:59%"><span class="marker"></span><span>洗手・備水</span></button>
+   <button class="zone" data-zone="dental" style="left:48%;top:47%"><span class="marker"></span><span>口腔清潔</span></button>
+   <button class="zone" data-zone="bath" style="left:75%;top:57%"><span class="marker"></span><span>嬰兒沐浴</span></button>
+   <button class="zone" data-zone="toddler" style="left:54%;top:78%"><span class="marker"></span><span>幼兒刷牙</span></button>
   </div>
   <div id="actor" aria-hidden="true"><i class="head"></i><i class="body"></i><i class="legs"></i></div>
   <div id="scene-message">選擇場景中的術科項目，開始練習</div>
@@ -130,19 +130,19 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 const $=s=>document.querySelector(s);
 const tasks={
- wash:{title:"洗手・備水",camera:"center 58%",items:[
+ wash:{title:"洗手・備水",camera:"18% 62%",items:[
   ["清潔雙手","以肥皂搓洗手心、手背、指縫與指尖，再以清水沖淨並擦乾。"],
   ["確認室溫與環境","先確認室溫、通風與環境安全，準備適合嬰兒沐浴的空間。"],
   ["準備清潔用品","準備清潔紗布與用品，口腔清潔及沐浴用品分開放置。"],
   ["備妥沐浴用品","確認浴盆、毛巾、衣物與尿布都在伸手可及的位置。"],
   ["準備浴盆用水","放水時先冷水後熱水，避免熱水直接接觸嬰兒。"],
   ["確認水溫","以手腕或溫度計確認水溫，不可只憑目測判斷。"]]},
- dental:{title:"口腔清潔",camera:"center 46%",items:[
+ dental:{title:"口腔清潔",camera:"48% 48%",items:[
   ["準備口腔清潔用品","確認器材清潔完整，準備適量清潔紗布。"],
   ["清潔牙齦","以紗布輕柔清潔牙齦，動作穩定並留意嬰兒反應。"],
   ["清潔舌面","牙齦清潔後再清潔舌面，避免來回造成交叉污染。"],
   ["清潔並收妥器材","完成後清潔並收妥器材，維持工作檯整潔。"]]},
- bath:{title:"嬰兒沐浴",camera:"center 58%",items:[
+ bath:{title:"嬰兒沐浴",camera:"100% 58%",items:[
   ["準備衣物與沐浴用品","先確認浴盆、毛巾、衣物與尿布都在伸手可及處。"],
   ["支托頭頸與臀部","抱起嬰兒時穩定支托頭頸與臀部，不可只拉手臂。"],
   ["清潔眼睛、臉部與耳朵","由乾淨部位開始，依序清潔並注意方向。"],
@@ -152,7 +152,7 @@ const tasks={
   ["包裹並擦乾身體","仔細擦乾皮膚皺褶，避免潮濕造成不適。"],
   ["穿衣並更換尿布","穿衣與包尿布時注意保暖及鬆緊。"],
   ["安全放回嬰兒床","放回嬰兒床後確認仰睡，並維持安全睡眠環境。"]]},
- toddler:{title:"幼兒刷牙",camera:"center 72%",items:[
+ toddler:{title:"幼兒刷牙",camera:"55% 100%",items:[
   ["準備幼兒牙刷與用品","用品準備完成後，再以幼兒能理解的方式說明。"],
   ["清潔牙齒外側","刷牙時注意牙齒外側，動作輕柔而完整。"],
   ["清潔牙齒內側","接著清潔牙齒內側，不要遺漏。"],
@@ -165,7 +165,7 @@ function say(message){const el=$("#feedback");el.textContent=message;el.classLis
 function start(){ $("#home").hidden=true;$("#play").classList.add("active"); }
 $("#start").addEventListener("click",start);
 function moveTo(key){
- const spots={wash:[18,65],dental:[40,54],bath:[66,65],toddler:[83,78]};
+ const spots={wash:[18,65],dental:[48,56],bath:[75,66],toddler:[54,83]};
  const [x,y]=spots[key];actor.classList.add("walk");actor.style.left=x+"%";actor.style.top=y+"%";
  $("#scene-message").textContent="前往"+tasks[key].title+"…";
  setTimeout(()=>{actor.classList.remove("walk");openZone(key)},620);
