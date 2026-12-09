@@ -10,7 +10,14 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#182b2a;color:var(--cream);font-family:"Noto Sans TC",system-ui,sans-serif}
 button{font:inherit;cursor:pointer}
+
 #game{width:100%;height:100%;display:flex;flex-direction:column;background:#182b2a}
+#homeCover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#182b2a url("./IMG_6262.png") center center/cover no-repeat}
+#homeCover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,29,27,.08),rgba(18,29,27,.22))}
+#startGame{position:relative;z-index:1;min-width:220px;padding:18px 34px;border:4px solid #263a36;background:#f4e9ce;color:#263a36;box-shadow:7px 7px 0 #263a36;font-family:monospace,"Noto Sans TC",sans-serif;font-size:clamp(22px,4vw,32px);font-weight:1000;letter-spacing:.12em;text-shadow:2px 2px 0 #d5c49d}
+#startGame:active{transform:translate(4px,4px);box-shadow:3px 3px 0 #263a36}
+#game:not(.started)>.hud,#game:not(.started)>#stage{display:none}
+
 .hud{height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#263a36;border-bottom:3px solid #152724;letter-spacing:.08em}
 .logo{font-size:15px;font-weight:900;color:#f5e9ce}.logo small{font-size:10px;color:#a8b29b;margin-left:12px;font-weight:600}
 .hud-right{display:flex;gap:12px;align-items:center;font-size:12px;color:#d5c8a9}
@@ -55,6 +62,7 @@ button{font:inherit;cursor:pointer}
 </head>
 <body>
 <div id="game">
+<div id="homeCover"><button id="startGame" type="button">開始遊戲</button></div>
 <header class="hud"><div class="logo">托育日常 <small>CHILDCARE PRACTICAL QUEST</small></div><div class="hud-right"><span id="modeLabel">自由探索</span><button id="modeToggle" aria-label="切換模式">切換模式</button></div></header>
 <main id="stage">
 <div id="world">
@@ -142,6 +150,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <script>
 const $=s=>document.querySelector(s);
+$("#startGame").addEventListener("click",()=>{$("#game").classList.add("started");$("#homeCover").remove()});
 const tasks={
 wash:{title:"洗手・備水區",items:[
 ["以肥皂洗手並沖淨、擦乾","照顧前先完成手部清潔，搓洗手心、手背、指縫與指尖，再沖淨擦乾。"],
