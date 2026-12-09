@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3e9d5">
+<title>托育術科練習室</title>
+<style>
+:root{--cream:#f3e9d5;--wood:#d6b995;--terra:#c77d60;--sage:#87947a;--coffee:#4d4940;--ink:#39372f;--paper:#fff9ed;--line:#b6a58b;--gold:#d7b66c}
+*{box-sizing:border-box}body{margin:0;background:#e9dfcc;color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,"Noto Sans TC",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #547c9b;outline-offset:3px}
+.app{max-width:1180px;margin:auto;min-height:100svh;background:var(--cream);box-shadow:0 0 35px #53442a22;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:3px solid var(--coffee);background:#f8f0e1;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:35px;height:35px;background:var(--terra);border:3px solid var(--coffee);box-shadow:4px 4px 0 var(--coffee);position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--cream);width:7px;height:7px;top:7px}.brand-mark:before{left:5px}.brand-mark:after{right:5px}
+.brand strong{font-size:17px;letter-spacing:.06em}.brand small{display:block;color:#817664;font-size:11px;letter-spacing:.12em;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:8px}.pill{padding:8px 12px;border:2px solid var(--coffee);background:var(--paper);box-shadow:2px 2px 0 var(--coffee);font-size:12px;font-weight:800}.pill.active{background:var(--sage);color:white}
+main{padding:18px;flex:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.18em;color:#8b7057}.page-title{font-size:clamp(23px,4vw,34px);margin:5px 0 8px;letter-spacing:.04em}.sub{font-size:13px;color:#786e5d;line-height:1.7}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch;margin:12px 0 20px}
+.hero-copy{background:#e4d2b6;border:3px solid var(--coffee);box-shadow:5px 5px 0 var(--coffee);padding:20px;display:flex;flex-direction:column;justify-content:center}
+.hero-copy h2{font-size:clamp(19px,3vw,27px);margin:0 0 8px}.hero-copy p{font-size:13px;line-height:1.8;margin:0 0 15px;max-width:520px}
+.mode-switch{display:flex;gap:8px;flex-wrap:wrap}.mode-btn{padding:9px 13px;border:2px solid var(--coffee);background:var(--paper);font-size:12px;font-weight:900}.mode-btn.selected{background:var(--coffee);color:var(--cream)}
+.hero-note{background:var(--sage);border:3px solid var(--coffee);box-shadow:5px 5px 0 var(--coffee);color:#fff8e9;padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:160px}
+.hero-note .big{font-size:38px;font-weight:900;line-height:1}.hero-note p{font-size:12px;line-height:1.7;margin:12px 0 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 10px}.section-head h3{font-size:17px;margin:0}.section-head span{font-size:11px;color:#827763}
+.stations{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.station{position:relative;min-height:145px;text-align:left;padding:0;background:#e7d6bb;border:3px solid var(--coffee);box-shadow:4px 4px 0 var(--coffee);overflow:hidden;transition:transform .12s}
+.station:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--coffee)}
+.station-art{height:82px;position:relative;background:linear-gradient(#d7e0d2 0 55%,#b9a17f 55% 100%);border-bottom:2px solid var(--coffee);overflow:hidden}
+.station-art:before{content:"";position:absolute;left:12%;top:12px;width:32%;height:32px;background:#f8f0df;border:3px solid var(--coffee);box-shadow:inset 0 -7px #d5c2a4}
+.station-art:after{content:"";position:absolute;right:12%;bottom:0;width:30%;height:45px;background:#bd8e68;border:3px solid var(--coffee);border-bottom:0}
+.station-art i{position:absolute;z-index:1;left:50%;top:28px;width:25px;height:25px;background:#e2b58d;border:3px solid var(--coffee);border-radius:50%}
+.station:nth-child(2) .station-art{background:linear-gradient(#e5d8b8 0 55%,#b9a17f 55%)}.station:nth-child(2) .station-art:after{background:#f2eee2;width:38%;height:38px}
+.station:nth-child(3) .station-art{background:linear-gradient(#d5e1d2 0 55%,#b9a17f 55%)}.station:nth-child(3) .station-art:after{background:#c77d60;height:50px}
+.station:nth-child(4) .station-art{background:linear-gradient(#d8d9e4 0 55%,#b9a17f 55%)}.station:nth-child(4) .station-art:after{background:#87947a;height:43px}
+.station-info{padding:9px 11px}.station-info strong{font-size:14px;display:block}.station-info small{font-size:10px;color:#766b59}.station-tag{position:absolute;right:8px;top:8px;background:#fff8e9;border:2px solid var(--coffee);padding:3px 6px;font-size:9px;font-weight:900}
+.station.disabled{opacity:.7}.station.disabled .station-tag{background:#e8dfcf}
+.footer-note{margin:18px 0 2px;padding:12px 14px;border-left:4px solid var(--terra);background:#f8f0e1;font-size:11px;line-height:1.7;color:#776b59}
+.hidden{display:none!important}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}.back{background:transparent;border:2px solid var(--coffee);padding:8px 12px;font-size:12px;font-weight:900}
+.room-title h1{font-size:24px;margin:0}.room-title p{font-size:11px;margin:3px 0;color:#7c705e}
+.room-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.timer{font-variant-numeric:tabular-nums;font-weight:900;background:var(--coffee);color:white;padding:8px 12px;font-size:13px}
+.room-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:14px;align-items:start}
+.scene-wrap{border:3px solid var(--coffee);box-shadow:5px 5px 0 var(--coffee);background:#d8c6a7;overflow:hidden}
+.scene-top{height:30px;background:#f8f0e1;border-bottom:2px solid var(--coffee);display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:10px;font-weight:900;letter-spacing:.08em}
+.scene{position:relative;aspect-ratio:1.45;background:#e1d7c1;overflow:hidden;min-height:350px;transition:all .25s}
+.wall{position:absolute;inset:0 0 28% 0;background:linear-gradient(90deg,#e7dfcb 0 49.5%,#dcd1b9 50% 100%);border-bottom:8px solid #9a8060}
+.floor{position:absolute;bottom:0;left:0;right:0;height:29%;background:repeating-linear-gradient(0deg,#b99c78 0 4px,#c5aa87 4px 42px);border-top:4px solid #816c53}
+.window{position:absolute;left:5%;top:8%;width:23%;height:29%;border:6px solid #806b54;background:#c5d9d7;box-shadow:inset 0 0 0 3px #f2ead9}
+.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px solid #806b54}.window:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:4px solid #806b54}
+.shelf{position:absolute;right:6%;top:8%;width:22%;height:8%;background:#a47e59;border:3px solid var(--coffee);box-shadow:0 7px 0 #765d45}
+.shelf:after{content:"";position:absolute;left:10%;top:-25px;width:20px;height:22px;background:#87947a;border:2px solid var(--coffee);box-shadow:28px 0 #d3b16d,56px 0 #c77d60}
+.clock{position:absolute;right:39%;top:9%;width:34px;height:34px;border:3px solid var(--coffee);border-radius:50%;background:#fff8e9}.clock:after{content:"";position:absolute;left:14px;top:5px;height:12px;border-left:2px solid var(--coffee);transform:rotate(-35deg);transform-origin:bottom}
+.zone{position:absolute;bottom:12%;width:25%;height:42%;border:0;background:transparent;padding:0;text-align:center}
+.zone .furniture{position:absolute;left:5%;right:5%;bottom:10%;height:48%;background:#bd956d;border:4px solid var(--coffee);box-shadow:inset 0 -10px #a77e5a}
+.zone .object{position:absolute;left:50%;transform:translateX(-50%);bottom:37%;width:65%;height:34%;background:#f3ead9;border:4px solid var(--coffee);box-shadow:inset 0 -9px #d6c5a7}
+.zone .object:before{content:"";position:absolute;left:12%;right:12%;top:15%;height:8px;background:#b7c7b6;border:2px solid var(--coffee)}
+.zone .label{position:absolute;bottom:-3px;left:0;right:0;font-size:11px;font-weight:900;background:#fff8e9;border:2px solid var(--coffee);padding:4px 2px;white-space:nowrap}
+.zone:hover .label,.zone.selected .label{background:var(--gold)}
+.zone:focus-visible{outline:4px solid #547c9b;outline-offset:-4px}
+.zone.wash{left:4%}.zone.wash .object{height:26%;width:55%;bottom:43%;border-radius:0 0 12px 12px;background:#d4e0db}
+.zone.wash .object:after{content:"";position:absolute;left:45%;top:-20px;height:22px;border-left:4px solid var(--coffee)}
+.zone.dental{left:34%}.zone.dental .object{height:27%;width:65%;background:#f6efe0}.zone.dental .object:after{content:"";position:absolute;left:25%;top:-28px;width:45%;height:26px;background:#e7c6a6;border:3px solid var(--coffee);border-radius:45%}
+.zone.bath{left:63%}.zone.bath .object{height:24%;width:75%;bottom:44%;background:#dce6e2}.zone.bath .object:after{content:"";position:absolute;left:15%;right:15%;bottom:5px;height:10px;background:#b7d1d4;border:2px solid var(--coffee)}
+.zone.toddler{left:76%;width:21%;bottom:3%;height:35%}.zone.toddler .furniture{height:42%}.zone.toddler .object{width:45%;height:28%;bottom:37%;background:#e6c5a7;border-radius:50%}
+.zone .spark{display:none;position:absolute;right:8%;top:10%;background:var(--gold);border:2px solid var(--coffee);padding:2px 5px;font-size:9px;font-weight:900}.zone.done .spark{display:block}
+.scene.zoom-wash .zone:not(.wash),.scene.zoom-dental .zone:not(.dental),.scene.zoom-bath .zone:not(.bath),.scene.zoom-toddler .zone:not(.toddler){opacity:.13;pointer-events:none}
+.scene.zoom-wash .zone.wash,.scene.zoom-dental .zone.dental,.scene.zoom-bath .zone.bath,.scene.zoom-toddler .zone.toddler{transform:scale(1.35);transform-origin:center bottom}
+.side-panel{background:#f8f0e1;border:3px solid var(--coffee);box-shadow:4px 4px 0 var(--coffee);padding:13px;min-height:320px}
+.side-panel h3{font-size:15px;margin:0 0 5px}.side-panel .hint{font-size:11px;color:#81745f;line-height:1.6;margin:0 0 12px}
+.action-list{display:grid;gap:7px}.action{width:100%;text-align:left;background:#eee1ca;border:2px solid #8b785f;padding:9px 10px;font-size:12px;font-weight:800;line-height:1.4}.action:hover{background:#e4d1b0}.action.primary{background:var(--sage);color:white;border-color:var(--coffee)}
+.panel-empty{border:2px dashed #b5a487;padding:14px;text-align:center;font-size:11px;color:#887b66;line-height:1.8}
+.progress{height:9px;background:#e2d5bf;border:1px solid var(--coffee);margin:9px 0 12px}.progress span{display:block;height:100%;width:0;background:var(--sage);transition:width .2s}
+.log{margin-top:14px;background:#f8f0e1;border:2px solid var(--coffee);padding:11px}.log-head{display:flex;justify-content:space-between;align-items:center}.log h4{margin:0;font-size:12px}.log-count{font-size:10px;color:#7d705d}.log-items{margin-top:7px;max-height:115px;overflow:auto;font-size:10px;line-height:1.7;color:#766b59}.log-items div{border-top:1px dashed #d2c3a8;padding:3px 0}
+.modal-back{position:fixed;inset:0;background:#332d25a8;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(440px,100%);background:var(--cream);border:4px solid var(--coffee);box-shadow:7px 7px 0 #211d18;padding:20px}.modal h2{margin:0 0 8px;font-size:21px}.modal p{font-size:13px;line-height:1.8}.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.modal-actions button{padding:9px 14px;border:2px solid var(--coffee);font-weight:900;background:#fff8e9}.modal-actions .confirm{background:var(--terra);color:white}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--coffee);color:white;padding:10px 16px;border:2px solid #fff0d5;box-shadow:3px 3px 0 #211d18;font-size:12px;z-index:20;max-width:90%;text-align:center}
+@media(max-width:760px){main{padding:13px}.hero{grid-template-columns:1fr}.hero-note{min-height:115px}.stations{grid-template-columns:repeat(2,1fr)}.room-layout{grid-template-columns:1fr}.side-panel{min-height:0}.scene{min-height:310px}.zone{height:42%}.room-head{align-items:flex-start}.room-tools{width:100%}}
+@media(max-width:420px){.topbar{padding:11px}.brand strong{font-size:14px}.top-actions .pill{padding:7px 8px;font-size:10px}.stations{gap:9px}.station{min-height:130px}.station-art{height:70px}.scene{min-height:270px}.zone .label{font-size:9px}.zone.toddler{left:75%;width:23%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark"></div><div><strong>托育術科練習室</strong><small>CHILDCARE PRACTICAL LAB</small></div></div>
+ <div class="top-actions"><button class="pill" id="homeBtn">場景總覽</button><span class="pill active" id="modeBadge">學習模式</span></div>
+</header>
+<main>
+<section id="home">
+ <div class="eyebrow">WELCOME TO YOUR PRACTICE SPACE</div>
+ <h1 class="page-title">今天，從哪個術科站開始？</h1>
+ <p class="sub">熟悉器材、練習操作，在自己的步調裡把每個細節做好。</p>
+ <div class="hero">
+  <div class="hero-copy"><h2>把照顧流程，練成自然的反應。</h2><p>先選擇練習方式，再進入各自獨立的術科空間。第一階段開放清潔區 401，其他考場會逐步建置。</p>
+   <div class="mode-switch"><button class="mode-btn selected" data-mode="learn">自由練習</button><button class="mode-btn" data-mode="exam">模擬測驗</button></div>
+  </div>
+  <div class="hero-note"><div><div class="eyebrow" style="color:#f7e5c7">CURRENT BUILD</div><div class="big">01 / 04</div></div><p>目前開放：清潔區 401<br>自由探索・器材互動・操作紀錄</p></div>
+ </div>
+ <div class="section-head"><h3>術科考場</h3><span>四個獨立考場</span></div>
+ <div class="stations">
+  <button class="station" data-station="clean"><div class="station-art"><i></i></div><span class="station-tag">可進入</span><div class="station-info"><strong>清潔區</strong><small>401・口腔清潔與沐浴</small></div></button>
+  <button class="station disabled" data-station="formula"><div class="station-art"><i></i></div><span class="station-tag">建置中</span><div class="station-info"><strong>調製區</strong><small>403 / 404・調製與餵食</small></div></button>
+  <button class="station disabled" data-station="play"><div class="station-art"><i></i></div><span class="station-tag">建置中</span><div class="station-info"><strong>遊戲學習區</strong><small>405 / 406・生活自理與活動</small></div></button>
+  <button class="station disabled" data-station="safety"><div class="station-art"><i></i></div><span class="station-tag">建置中</span><div class="station-info"><strong>安全醫護區</strong><small>407 / 408・急救與傷口處理</small></div></button>
+ </div>
+ <div class="footer-note">本練習室是術科流程輔助工具，實際考試以考場公告及最新評分標準為準；急救操作仍須接受實體專業訓練。</div>
+</section>
+<section id="room" class="hidden">
+ <div class="room-head">
+  <div style="display:flex;gap:10px;align-items:center"><button class="back" id="backBtn">← 返回</button><div class="room-title"><h1>清潔區・401</h1><p>口腔清潔、嬰兒沐浴、幼兒刷牙</p></div></div>
+  <div class="room-tools"><span class="timer hidden" id="timer">20:00</span><button class="pill" id="zoomReset">完整視角</button><button class="pill" id="endBtn">結束練習</button></div>
+ </div>
+ <div class="room-layout">
+  <div>
+   <div class="scene-wrap"><div class="scene-top"><span>ROOM 401 / CLEANING AREA</span><span>點選空間中的器材開始探索</span></div>
+    <div class="scene" id="scene">
+     <div class="wall"></div><div class="floor"></div><div class="window"></div><div class="shelf"></div><div class="clock"></div>
+     <button class="zone wash" data-zone="wash" aria-label="洗手與備水區"><span class="object"></span><span class="furniture"></span><span class="label">洗手・備水</span><span class="spark">完成</span></button>
+     <button class="zone dental" data-zone="dental" aria-label="口腔清潔區"><span class="object"></span><span class="furniture"></span><span class="label">口腔清潔模型</span><span class="spark">完成</span></button>
+     <button class="zone bath" data-zone="bath" aria-label="嬰兒沐浴區"><span class="object"></span><span class="furniture"></span><span class="label">嬰兒沐浴</span><span class="spark">完成</span></button>
+     <button class="zone toddler" data-zone="toddler" aria-label="幼兒刷牙區"><span class="object"></span><span class="furniture"></span><span class="label">幼兒刷牙</span><span class="spark">完成</span></button>
+    </div>
+   </div>
+   <div class="log"><div class="log-head"><h4>本次操作紀錄</h4><span class="log-count" id="logCount">0 項紀錄</span></div><div class="progress"><span id="progressBar"></span></div><div class="log-items" id="logItems">尚未開始操作。你可以自行選擇想先探索的區域。</div></div>
+  </div>
+  <aside class="side-panel" id="panel">
+   <h3 id="panelTitle">先看看這個空間</h3><p class="hint" id="panelHint">這裡沒有固定的下一步提示。點選場景中的區域，查看可操作的器材與照顧對象。</p>
+   <div class="panel-empty" id="panelEmpty">自由探索<br>選擇一個區域開始練習</div>
+   <div class="action-list" id="actionList"></div>
+  </aside>
+ </div>
+</section>
+</main>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+const $=s=>document.querySelector(s);
+let mode="learn",currentZone=null,started=false,seconds=1200,clockId=null,logs=[],done=new Set(),actionsDone=new Set();
+const tasks={
+ wash:{title:"洗手・備水區",hint:"環境與清潔準備。可操作洗手台、肥皂、毛巾、溫度計與浴盆用水。",items:[
+  ["washhands","以肥皂洗手並沖淨、擦乾","清潔準備"],
+  ["checktemp","查看室溫並說明是否適合沐浴","環境確認"],
+  ["preparegauze","準備口腔清潔與沐浴用紗布","器材準備"],
+  ["preparebath","備妥浴盆、毛巾、衣物與尿布","器材準備"],
+  ["fillwater","先冷水後熱水，放水至適當水位","水盆準備"],
+  ["testwater","以手腕或溫度計確認水溫 37–41°C","安全確認"]
+ ]},
+ dental:{title:"口腔清潔模型",hint:"此項使用口腔清潔模型，不需要抱出嬰兒娃娃。先處理牙齦，再清潔舌面。",items:[
+  ["clean_gums","以紗布清潔牙齦","口腔清潔"],
+  ["clean_tongue","清潔舌面","口腔清潔"],
+  ["clean_dental","清潔並收妥口腔清潔器材","收拾"]
+ ]},
+ bath:{title:"嬰兒沐浴區",hint:"此區使用 2 個月大的嬰兒娃娃練習。留意頭頸、臀部支托與清潔順序。",items:[
+  ["undress","在嬰兒床旁準備並脫去衣物","沐浴前準備"],
+  ["liftbaby","正確支托頭頸與臀部，抱起嬰兒","抱持安全"],
+  ["washface","依序清潔眼睛、臉部與耳朵","清潔順序"],
+  ["washhair","清洗頭髮並注意保暖","清潔順序"],
+  ["remove_diaper","移除尿布並清潔臀部","清潔順序"],
+  ["washbody","依序清潔身體前側、私密處、背部與臀部","清潔順序"],
+  ["drybaby","以毛巾包裹並擦乾身體皺褶","沐浴後照護"],
+  ["dressbaby","穿衣、包裹並更換尿布","沐浴後照護"],
+  ["returncrib","安全放回嬰兒床並確認仰睡","安全收尾"]
+ ]},
+ toddler:{title:"幼兒刷牙區",hint:"此區使用 2 歲幼兒模型練習刷牙。以溫和、清楚的方式引導幼兒配合。",items:[
+  ["preparebrush","準備幼兒牙刷與清潔用品","器材準備"],
+  ["brushouter","清潔牙齒外側","刷牙步驟"],
+  ["brushinner","清潔牙齒內側","刷牙步驟"],
+  ["brushchew","清潔牙齒咬合面","刷牙步驟"],
+  ["rinsebrush","整理牙刷與清潔用品","收拾"]
+ ]}
+};
+function showToast(msg){const root=$("#toastRoot");root.innerHTML='<div class="toast"></div>';root.firstChild.textContent=msg;setTimeout(()=>root.innerHTML="",2100)}
+function addLog(msg,good=true){logs.unshift({msg,good});$("#logItems").innerHTML=logs.map(x=>'<div>'+ (x.good?"✓ ":"• ")+x.msg+'</div>').join("");$("#logCount").textContent=logs.length+" 項紀錄";$("#progressBar").style.width=Math.min(100,done.size/24*100)+"%"}
+function enterRoom(){ $("#home").classList.add("hidden");$("#room").classList.remove("hidden");started=true;$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗";if(mode==="exam")startTimer();else $("#timer").classList.add("hidden");resetPanel(); }
+function startTimer(){seconds=1200;$("#timer").classList.remove("hidden");clearInterval(clockId);clockId=setInterval(()=>{seconds--;let m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("#timer").textContent=m+":"+s;if(seconds<=0){clearInterval(clockId);finish(true)}},1000)}
+function resetPanel(){currentZone=null;$("#panelTitle").textContent="先看看這個空間";$("#panelHint").textContent="這裡沒有固定的下一步提示。點選場景中的區域，查看可操作的器材與照顧對象。";$("#panelEmpty").classList.remove("hidden");$("#actionList").innerHTML="";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))}
+function selectZone(key){currentZone=key;const t=tasks[key];$("#panelTitle").textContent=t.title;$("#panelHint").textContent=t.hint;$("#panelEmpty").classList.add("hidden");$("#actionList").innerHTML="";document.querySelectorAll(".zone").forEach(z=>z.classList.toggle("selected",z.dataset.zone===key));$("#scene").className="scene zoom-"+key;
+ t.items.forEach(([id,label,group])=>{const b=document.createElement("button");b.className="action"+(actionsDone.has(id)?" primary":"");b.textContent=(actionsDone.has(id)?"✓ ":"")+label;b.onclick=()=>perform(id,label,key);$("#actionList").appendChild(b)});
+ const back=document.createElement("button");back.className="action";back.textContent="回到完整空間";back.onclick=()=>{$("#scene").className="scene";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))};$("#actionList").appendChild(back);
+}
+function perform(id,label,zone){if(actionsDone.has(id)){showToast("這個操作已經記錄過了");return}
+ const feedback={
+ washhands:"洗手是照顧前的重要準備。記得搓洗完整並擦乾。",
+ checktemp:"先確認環境溫度，再判斷是否適合替嬰兒沐浴。",
+ preparegauze:"口腔清潔與沐浴使用的紗布要分開準備。",
+ preparebath:"將用品放在伸手可及的位置，避免操作中離開嬰兒。",
+ fillwater:"放水時先冷水再熱水，避免熱水直接接觸嬰兒。",
+ testwater:"水溫需確認在 37–41°C，不能只憑目測。",
+ clean_gums:"口腔清潔先從牙齦開始，動作輕柔。",
+ clean_tongue:"牙齦清潔後再清潔舌面，避免來回污染。",
+ clean_dental:"完成後清潔並收妥器材。",
+ undress:"先在安全位置準備衣物，避免嬰兒著涼。",
+ liftbaby:"抱起時穩定支托頭頸與臀部，不可只拉手臂。",
+ washface:"臉部清潔順序：眼睛、臉部、耳朵。",
+ washhair:"清洗頭髮時留意水流與保暖。",
+ remove_diaper:"移除尿布後再完成臀部與私密處清潔。",
+ washbody:"依序清潔身體前側、私密處、背部與臀部。",
+ drybaby:"擦乾皮膚皺褶，避免潮濕造成不適。",
+ dressbaby:"穿衣與包尿布時注意保暖及鬆緊。",
+ returncrib:"放回嬰兒床後確認仰睡，並保持睡眠環境安全。",
+ preparebrush:"用品準備完成後，再以幼兒能理解的方式說明。",
+ brushouter:"刷牙時注意牙齒外側，動作輕柔而完整。",
+ brushinner:"接著清潔牙齒內側，不要遺漏。",
+ brushchew:"最後清潔咬合面，照顧每個區域。",
+ rinsebrush:"完成後整理用品，維持清潔。"
+ };
+ actionsDone.add(id);done.add(id);addLog(label,true);const zoneEl=document.querySelector('.zone[data-zone="'+zone+'"]');const all=tasks[zone].items.every(x=>actionsDone.has(x[0]));if(all){zoneEl.classList.add("done");showToast("這個區域的練習項目已操作完畢。")}
+ const btn=[...$("#actionList").querySelectorAll("button")].find(b=>b.textContent.replace(/^✓ /,"")===label);if(btn){btn.classList.add("primary");btn.textContent="✓ "+label}
+ if(mode==="learn")showModal(label,feedback[id]||"已記錄這個操作。", "知道了");
+ else showToast("操作已記錄");
+}
+function showModal(title,body,buttonText){const root=$("#modalRoot");root.innerHTML='<div class="modal-back"><div class="modal"><h2></h2><p></p><div class="modal-actions"><button class="confirm"></button></div></div></div>';root.querySelector("h2").textContent=title;root.querySelector("p").textContent=body;root.querySelector("button").textContent=buttonText||"確認";root.querySelector("button").onclick=()=>root.innerHTML=""}
+function finish(timeout=false){clearInterval(clockId);const total=Object.values(tasks).reduce((n,t)=>n+t.items.length,0);const count=actionsDone.size;const root=$("#modalRoot");root.innerHTML='<div class="modal-back"><div class="modal"><h2>本次練習完成</h2><p class="result"></p><p>這份紀錄是練習回顧，不等同正式考試評分。可返回考場繼續探索其他區域。</p><div class="modal-actions"><button class="confirm">返回場景總覽</button></div></div></div>';root.querySelector(".result").textContent=(timeout?"時間到。":"你已結束本次練習。")+" 本次共操作 "+count+" / "+total+" 個練習項目。";root.querySelector("button").onclick=()=>{root.innerHTML="";$("#room").classList.add("hidden");$("#home").classList.remove("hidden");$("#scene").className="scene";clearInterval(clockId);$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗"}}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("selected",x===b));$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗";showToast(mode==="learn"?"自由探索與操作回饋":"模擬測驗：20 分鐘計時，結束後查看操作紀錄")});
+document.querySelectorAll("[data-station]").forEach(b=>b.onclick=()=>{if(b.dataset.station!=="clean"){showToast("這個考場正在建置中，第一階段先開放清潔區 401。");return}enterRoom()});
+document.querySelectorAll("[data-zone]").forEach(b=>b.onclick=()=>selectZone(b.dataset.zone));
+$("#backBtn").onclick=()=>{clearInterval(clockId);$("#room").classList.add("hidden");$("#home").classList.remove("hidden");$("#scene").className="scene";$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗"};
+$("#homeBtn").onclick=()=>{if(!$("#room").classList.contains("hidden"))finish(false);else showToast("目前在場景總覽")};
+$("#zoomReset").onclick=()=>{$("#scene").className="scene";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))};
+$("#endBtn").onclick=()=>finish(false);
+</script>
+</body>
+</html>
