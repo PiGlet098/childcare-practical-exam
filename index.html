@@ -168,7 +168,7 @@ const tasks={
  ]}
 };
 function showToast(msg){const root=$("#toastRoot");root.innerHTML='<div class="toast"></div>';root.firstChild.textContent=msg;setTimeout(()=>root.innerHTML="",2100)}
-function addLog(msg,good=true){logs.unshift({msg,good});$("#logItems").innerHTML=logs.map(x=>'<div>'+ (x.good?"✓ ":"• ")+x.msg+'</div>').join("");$("#logCount").textContent=logs.length+" 項紀錄";$("#progressBar").style.width=Math.min(100,done.size/24*100)+"%"}
+function addLog(msg,good=true){logs.unshift({msg,good});$("#logItems").innerHTML=logs.map(x=>'<div>'+ (x.good?"✓ ":"• ")+x.msg+'</div>').join("");$("#logCount").textContent=logs.length+" 項紀錄";$("#progressBar").style.width=Math.min(100,done.size/23*100)+"%"}
 function enterRoom(){ $("#home").classList.add("hidden");$("#room").classList.remove("hidden");started=true;$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗";if(mode==="exam")startTimer();else $("#timer").classList.add("hidden");resetPanel(); }
 function startTimer(){seconds=1200;$("#timer").classList.remove("hidden");clearInterval(clockId);clockId=setInterval(()=>{seconds--;let m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("#timer").textContent=m+":"+s;if(seconds<=0){clearInterval(clockId);finish(true)}},1000)}
 function resetPanel(){currentZone=null;$("#panelTitle").textContent="先看看這個空間";$("#panelHint").textContent="這裡沒有固定的下一步提示。點選場景中的區域，查看可操作的器材與照顧對象。";$("#panelEmpty").classList.remove("hidden");$("#actionList").innerHTML="";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))}
