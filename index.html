@@ -75,6 +75,35 @@ main{padding:18px;flex:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--coffee);color:white;padding:10px 16px;border:2px solid #fff0d5;box-shadow:3px 3px 0 #211d18;font-size:12px;z-index:20;max-width:90%;text-align:center}
 @media(max-width:760px){main{padding:13px}.hero{grid-template-columns:1fr}.hero-note{min-height:115px}.stations{grid-template-columns:repeat(2,1fr)}.room-layout{grid-template-columns:1fr}.side-panel{min-height:0}.scene{min-height:310px}.zone{height:42%}.room-head{align-items:flex-start}.room-tools{width:100%}}
 @media(max-width:420px){.topbar{padding:11px}.brand strong{font-size:14px}.top-actions .pill{padding:7px 8px;font-size:10px}.stations{gap:9px}.station{min-height:130px}.station-art{height:70px}.scene{min-height:270px}.zone .label{font-size:9px}.zone.toddler{left:75%;width:23%}}
+
+/* Character navigation and dedicated interaction scenes */
+.scene{isolation:isolate}
+.character{position:absolute;z-index:5;left:47%;bottom:7%;width:30px;height:58px;transform:translateX(-50%);transition:left .72s cubic-bezier(.2,.75,.25,1),bottom .72s;pointer-events:none;filter:drop-shadow(2px 3px 0 #4d4940)}
+.character .head{position:absolute;left:7px;top:0;width:17px;height:17px;border:3px solid var(--coffee);border-radius:45%;background:#efc49d}
+.character .hair{position:absolute;left:6px;top:-2px;width:19px;height:10px;border:3px solid var(--coffee);border-bottom:0;border-radius:12px 12px 2px 2px;background:#66503d}
+.character .body{position:absolute;left:4px;top:17px;width:23px;height:25px;border:3px solid var(--coffee);border-radius:7px 7px 3px 3px;background:var(--sage)}
+.character .legs{position:absolute;left:7px;top:40px;width:6px;height:15px;background:#4d4940;box-shadow:10px 0 #4d4940}
+.character.walking .legs{animation:walk .18s infinite alternate}
+@keyframes walk{to{transform:translateY(-3px) rotate(8deg)}}
+.closeup{min-height:360px;aspect-ratio:1.45;position:relative;overflow:hidden;background:linear-gradient(#e8dfcb 0 66%,#b99c78 66%);border-top:0}
+.closeup.hidden{display:none}
+.closeup-head{position:absolute;left:0;right:0;top:0;padding:12px 15px;background:#f8f0e1;border-bottom:3px solid var(--coffee);display:flex;justify-content:space-between;align-items:center;z-index:2}
+.closeup-head strong{font-size:14px}.closeup-head button{background:var(--paper);border:2px solid var(--coffee);padding:6px 10px;font-size:11px;font-weight:900}
+.closeup-wall{position:absolute;inset:48px 0 34%;background:linear-gradient(90deg,#e8dfcb 0 50%,#ded3bd 50%)}
+.closeup-floor{position:absolute;bottom:0;left:0;right:0;height:35%;background:repeating-linear-gradient(0deg,#b99c78 0 4px,#c5aa87 4px 42px);border-top:5px solid #816c53}
+.closeup-counter{position:absolute;left:12%;right:12%;bottom:31%;height:17%;background:#bd956d;border:4px solid var(--coffee);box-shadow:inset 0 -10px #a77e5a}
+.closeup-counter:before{content:"";position:absolute;left:0;right:0;top:-13px;height:13px;background:#e9dfca;border:3px solid var(--coffee)}
+.closeup-sink{position:absolute;left:15%;bottom:43%;width:27%;height:13%;border:4px solid var(--coffee);border-radius:0 0 45% 45%;background:#c8dcda;box-shadow:inset 0 -12px #a9c9ca}
+.closeup-tap{position:absolute;left:26%;bottom:56%;width:5%;height:12%;border:4px solid var(--coffee);border-bottom:0;border-radius:8px 8px 0 0}
+.closeup-prop{position:absolute;bottom:49%;width:48px;height:55px;border:3px solid var(--coffee);background:#f5ecda;box-shadow:3px 3px 0 #816c53}
+.closeup-prop:after{content:"";position:absolute;left:8px;right:8px;top:9px;height:7px;background:#c77d60;border:2px solid var(--coffee)}
+.closeup-prop.one{right:28%}.closeup-prop.two{right:17%;height:39px;width:36px;background:#d5e1d2}
+.closeup-tub{position:absolute;left:24%;bottom:32%;width:52%;height:22%;border:5px solid var(--coffee);border-radius:8px 8px 30px 30px;background:linear-gradient(0deg,#b8d5d5 0 48%,#e8f0e9 49%);box-shadow:inset 0 -12px #b8d5d5}
+.closeup-crib{position:absolute;left:15%;right:15%;bottom:31%;height:28%;border:5px solid var(--coffee);background:#f4ead7;box-shadow:inset 0 0 0 8px #d1b18a}
+.closeup-crib:before{content:"";position:absolute;inset:0 12%;background:repeating-linear-gradient(90deg,transparent 0 17px,#8a7256 17px 21px)}
+.closeup-note{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);padding:7px 12px;background:#fff8e9;border:2px solid var(--coffee);font-size:11px;font-weight:800;white-space:nowrap}
+@media(max-width:760px){.closeup{min-height:300px}.character{transform:translateX(-50%) scale(.85);transform-origin:bottom center}}
+
 </style>
 </head>
 <body>
@@ -112,12 +141,13 @@ main{padding:18px;flex:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:
   <div>
    <div class="scene-wrap"><div class="scene-top"><span>ROOM 401 / CLEANING AREA</span><span>點選空間中的器材開始探索</span></div>
     <div class="scene" id="scene">
-     <div class="wall"></div><div class="floor"></div><div class="window"></div><div class="shelf"></div><div class="clock"></div>
+     <div class="wall"></div><div class="floor"></div><div class="window"></div><div class="shelf"></div><div class="clock"></div><div class="character" id="character"><span class="head"></span><span class="hair"></span><span class="body"></span><span class="legs"></span></div>
      <button class="zone wash" data-zone="wash" aria-label="洗手與備水區"><span class="object"></span><span class="furniture"></span><span class="label">洗手・備水</span><span class="spark">完成</span></button>
      <button class="zone dental" data-zone="dental" aria-label="口腔清潔區"><span class="object"></span><span class="furniture"></span><span class="label">口腔清潔模型</span><span class="spark">完成</span></button>
      <button class="zone bath" data-zone="bath" aria-label="嬰兒沐浴區"><span class="object"></span><span class="furniture"></span><span class="label">嬰兒沐浴</span><span class="spark">完成</span></button>
      <button class="zone toddler" data-zone="toddler" aria-label="幼兒刷牙區"><span class="object"></span><span class="furniture"></span><span class="label">幼兒刷牙</span><span class="spark">完成</span></button>
     </div>
+    <div class="closeup hidden" id="closeup"><div class="closeup-wall"></div><div class="closeup-floor"></div><div class="closeup-head"><strong id="closeupTitle">操作區</strong><button id="closeupBack">← 返回托育中心</button></div><div id="closeupArt"></div><div class="closeup-note" id="closeupNote">請依照題目完成操作</div></div>
    </div>
    <div class="log"><div class="log-head"><h4>本次操作紀錄</h4><span class="log-count" id="logCount">0 項紀錄</span></div><div class="progress"><span id="progressBar"></span></div><div class="log-items" id="logItems">尚未開始操作。你可以自行選擇想先探索的區域。</div></div>
   </div>
@@ -133,7 +163,7 @@ main{padding:18px;flex:1}.eyebrow{font-size:11px;font-weight:900;letter-spacing:
 <div id="modalRoot"></div><div id="toastRoot"></div>
 <script>
 const $=s=>document.querySelector(s);
-let mode="learn",currentZone=null,started=false,seconds=1200,clockId=null,logs=[],done=new Set(),actionsDone=new Set();
+let mode="learn",currentZone=null,started=false,seconds=1200,clockId=null,logs=[],done=new Set(),actionsDone=new Set(),walkingTimer=null;
 const tasks={
  wash:{title:"洗手・備水區",hint:"環境與清潔準備。可操作洗手台、肥皂、毛巾、溫度計與浴盆用水。",items:[
   ["washhands","以肥皂洗手並沖淨、擦乾","清潔準備"],
@@ -172,9 +202,58 @@ function addLog(msg,good=true){logs.unshift({msg,good});$("#logItems").innerHTML
 function enterRoom(){ $("#home").classList.add("hidden");$("#room").classList.remove("hidden");started=true;$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗";if(mode==="exam")startTimer();else $("#timer").classList.add("hidden");resetPanel(); }
 function startTimer(){seconds=1200;$("#timer").classList.remove("hidden");clearInterval(clockId);clockId=setInterval(()=>{seconds--;let m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("#timer").textContent=m+":"+s;if(seconds<=0){clearInterval(clockId);finish(true)}},1000)}
 function resetPanel(){currentZone=null;$("#panelTitle").textContent="先看看這個空間";$("#panelHint").textContent="這裡沒有固定的下一步提示。點選場景中的區域，查看可操作的器材與照顧對象。";$("#panelEmpty").classList.remove("hidden");$("#actionList").innerHTML="";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))}
-function selectZone(key){currentZone=key;const t=tasks[key];$("#panelTitle").textContent=t.title;$("#panelHint").textContent=t.hint;$("#panelEmpty").classList.add("hidden");$("#actionList").innerHTML="";document.querySelectorAll(".zone").forEach(z=>z.classList.toggle("selected",z.dataset.zone===key));$("#scene").className="scene zoom-"+key;
- t.items.forEach(([id,label,group])=>{const b=document.createElement("button");b.className="action"+(actionsDone.has(id)?" primary":"");b.textContent=(actionsDone.has(id)?"✓ ":"")+label;b.onclick=()=>perform(id,label,key);$("#actionList").appendChild(b)});
- const back=document.createElement("button");back.className="action";back.textContent="回到完整空間";back.onclick=()=>{$("#scene").className="scene";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))};$("#actionList").appendChild(back);
+function selectZone(key){
+ if(walkingTimer)clearTimeout(walkingTimer);
+ currentZone=key;
+ const zoneEl=document.querySelector('.zone[data-zone="'+key+'"]');
+ document.querySelectorAll(".zone").forEach(z=>z.classList.toggle("selected",z===zoneEl));
+ const character=$("#character");
+ const positions={wash:"16%",dental:"42%",bath:"70%",toddler:"88%"};
+ character.classList.add("walking");
+ character.style.left=positions[key]||"50%";
+ walkingTimer=setTimeout(()=>{character.classList.remove("walking");showEnterPrompt(key)},760);
+}
+function showEnterPrompt(key){
+ const labels={wash:"洗手台",dental:"檯面",bath:"嬰兒床／沐浴區",toddler:"幼兒刷牙區"};
+ const root=$("#modalRoot");
+ root.innerHTML='<div class="modal-back"><div class="modal"><h2></h2><p>人物已經抵達這個位置。要進入近景操作畫面嗎？</p><div class="modal-actions"><button class="cancel">取消</button><button class="confirm">確定進入</button></div></div></div>';
+ root.querySelector("h2").textContent="進入"+labels[key]+"？";
+ root.querySelector(".cancel").onclick=()=>{root.innerHTML="";$("#character").style.left="47%";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"));currentZone=null};
+ root.querySelector(".confirm").onclick=()=>{root.innerHTML="";enterCloseup(key)};
+}
+function enterCloseup(key){
+ currentZone=key;
+ const t=tasks[key];
+ $("#scene").classList.add("hidden");
+ $("#closeup").classList.remove("hidden");
+ $("#closeupTitle").textContent=t.title+"｜近景操作";
+ $("#closeupNote").textContent=key==="bath"?"沐浴用品已依照本題載入，請依序完成照護。":"選擇右側操作項目，完成後會記錄本次練習。";
+ let art='<div class="closeup-counter"></div>';
+ if(key==="wash")art+='<div class="closeup-sink"></div><div class="closeup-tap"></div><div class="closeup-prop one"></div><div class="closeup-prop two"></div>';
+ if(key==="dental")art+='<div class="closeup-prop one"></div><div class="closeup-prop two"></div><div class="closeup-prop" style="right:43%;width:58px;height:35px;background:#d5e1d2"></div>';
+ if(key==="bath")art='<div class="closeup-tub"></div><div class="closeup-prop one"></div><div class="closeup-prop two"></div>';
+ if(key==="toddler")art='<div class="closeup-crib"></div><div class="closeup-prop one"></div><div class="closeup-prop two"></div>';
+ $("#closeupArt").innerHTML=art;
+ $("#panelTitle").textContent=t.title;
+ $("#panelHint").textContent=t.hint;
+ $("#panelEmpty").classList.add("hidden");
+ $("#actionList").innerHTML="";
+ t.items.forEach(([id,label,group])=>{
+  const b=document.createElement("button");
+  b.className="action"+(actionsDone.has(id)?" primary":"");
+  b.textContent=(actionsDone.has(id)?"✓ ":"")+label;
+  b.onclick=()=>perform(id,label,key);
+  $("#actionList").appendChild(b);
+ });
+ const back=document.createElement("button");
+ back.className="action";back.textContent="離開操作區，返回托育中心";
+ back.onclick=exitCloseup;$("#actionList").appendChild(back);
+}
+function exitCloseup(){
+ $("#closeup").classList.add("hidden");$("#scene").classList.remove("hidden");
+ $("#scene").className="scene";
+ document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"));
+ $("#character").style.left="47%";resetPanel();
 }
 function perform(id,label,zone){if(actionsDone.has(id)){showToast("這個操作已經記錄過了");return}
  const feedback={
@@ -212,9 +291,10 @@ function finish(timeout=false){clearInterval(clockId);const total=Object.values(
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("selected",x===b));$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗";showToast(mode==="learn"?"自由探索與操作回饋":"模擬測驗：20 分鐘計時，結束後查看操作紀錄")});
 document.querySelectorAll("[data-station]").forEach(b=>b.onclick=()=>{if(b.dataset.station!=="clean"){showToast("這個考場正在建置中，第一階段先開放清潔區 401。");return}enterRoom()});
 document.querySelectorAll("[data-zone]").forEach(b=>b.onclick=()=>selectZone(b.dataset.zone));
+$("#closeupBack").onclick=exitCloseup;
 $("#backBtn").onclick=()=>{clearInterval(clockId);$("#room").classList.add("hidden");$("#home").classList.remove("hidden");$("#scene").className="scene";$("#modeBadge").textContent=mode==="learn"?"自由練習":"模擬測驗"};
 $("#homeBtn").onclick=()=>{if(!$("#room").classList.contains("hidden"))finish(false);else showToast("目前在場景總覽")};
-$("#zoomReset").onclick=()=>{$("#scene").className="scene";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))};
+$("#zoomReset").onclick=()=>{if(!$("#closeup").classList.contains("hidden"))exitCloseup();else{$("#scene").className="scene";document.querySelectorAll(".zone").forEach(z=>z.classList.remove("selected"))}};
 $("#endBtn").onclick=()=>finish(false);
 </script>
 </body>
