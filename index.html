@@ -31,7 +31,7 @@ button{font:inherit;cursor:pointer}
 .dialog{width:min(650px,94vw);max-height:90%;overflow:auto;background:#eee1c2;color:#29352f;border:4px solid #29352f;box-shadow:8px 8px 0 #101c1b;padding:0}
 .dialog-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#d5c49d;border-bottom:3px solid #29352f}
 .dialog-head strong{font-size:16px}.dialog-head button{border:2px solid #29352f;background:#f3e8ce;padding:5px 10px;font-weight:900;color:#29352f}
-.dialog-body{padding:18px}.dialog-body p{line-height:1.8;font-size:14px;margin:0 0 12px}
+.dialog-body{padding:18px}\n.closeup-art{height:150px;position:relative;margin:0 0 16px;overflow:hidden;border:3px solid #62523e;background:linear-gradient(#d8d0bb 0 63%,#b99a72 63%);image-rendering:pixelated}\n.closeup-art:before{content:"";position:absolute;left:8%;right:8%;bottom:25%;height:24%;background:#a97650;border:4px solid #594633;box-shadow:inset 0 -9px #8d5d3e}\n.closeup-art .fixture{position:absolute;left:25%;bottom:48%;width:50%;height:35%;background:#e9dfc9;border:4px solid #594633;box-shadow:inset 0 -10px #c8b99c}\n.closeup-art .prop{position:absolute;bottom:53%;left:38%;width:28px;height:38px;background:#b96b50;border:3px solid #594633;box-shadow:24px 8px #e0c477}\n.closeup-art.wash .fixture{border-radius:0 0 20px 20px;background:#9ebdb6}\n.closeup-art.bath .fixture{left:18%;width:64%;height:42%;border-radius:8px 8px 25px 25px;background:linear-gradient(#eaf0dc 0 40%,#9ebdb6 41%)}\n.closeup-art.dental .fixture{height:20%;bottom:54%;background:#f1e7d1}\n.closeup-art.toddler .fixture{height:50%;width:46%;left:27%;background:#d7c5a5}\n.closeup-art .scene-caption{position:absolute;left:12px;top:10px;font-size:11px;font-weight:900;color:#3d4034;background:#f3e8ce;padding:4px 7px;border:2px solid #62523e}.dialog-body p{line-height:1.8;font-size:14px;margin:0 0 12px}
 .step-count{font-size:11px;color:#776c55;margin-bottom:8px}
 .step-name{font-size:20px;font-weight:900;margin-bottom:8px}
 .step-tip{background:#dfd1ae;border-left:4px solid #b75e43;padding:10px 12px;font-size:13px;line-height:1.7}
@@ -128,7 +128,7 @@ button{font:inherit;cursor:pointer}
 </div>
 <div id="sceneHint">點選場景中的家具，讓托育人員走過去</div>
 <div id="toast"></div>
-<div id="interaction"><section class="dialog"><div class="dialog-head"><strong id="dialogTitle">操作區</strong><button id="leave">離開</button></div><div class="dialog-body"><div class="step-count" id="stepCount"></div><div class="step-name" id="stepName"></div><p id="stepDescription"></p><div class="step-tip" id="stepTip"></div></div><div class="dialog-actions"><button class="action-btn" id="previous">上一步</button><button class="action-btn primary" id="complete">完成這個步驟</button></div></section></div>
+<div id="interaction"><section class="dialog"><div class="dialog-head"><strong id="dialogTitle">操作區</strong><button id="leave">離開</button></div><div class="dialog-body"><div id="closeupArt" class="closeup-art"><div class="fixture"></div><div class="prop"></div><span class="scene-caption">近景操作畫面</span></div><div class="step-count" id="stepCount"></div><div class="step-name" id="stepName"></div><p id="stepDescription"></p><div class="step-tip" id="stepTip"></div></div><div class="dialog-actions"><button class="action-btn" id="previous">上一步</button><button class="action-btn primary" id="complete">完成這個步驟</button></div></section></div>
 </main>
 </div>
 <script>
@@ -171,7 +171,7 @@ function moveTo(key){
  const [x,y]=spots[key];actor.classList.add("walking");actor.setAttribute("transform",`translate(${x} ${y})`);
  setTimeout(()=>{actor.classList.remove("walking");zone=key;$("#dialogTitle").textContent="要進入「"+tasks[key].title+"」嗎？";$("#stepCount").textContent="托育人員已經走到這裡";$("#stepName").textContent="進入近景操作？";$("#stepDescription").textContent="接下來會切換到這個器材的近距離練習畫面。";$("#stepTip").textContent="準備好了再開始，不需要趕時間。";$("#previous").style.display="none";$("#complete").textContent="確定進入";$("#complete").onclick=()=>openZone(key);$("#interaction").classList.add("open")},700)
 }
-function openZone(key){index=0;$("#dialogTitle").textContent=tasks[key].title;$("#previous").style.display="";$("#complete").textContent="完成這個步驟";$("#complete").onclick=nextStep;renderStep();toast("已進入近景操作")}
+function openZone(key){index=0;$("#dialogTitle").textContent=tasks[key].title;$("#closeupArt").className="closeup-art "+key;$("#closeupArt .scene-caption").textContent=tasks[key].title+"｜器材近景";$("#previous").style.display="";$("#complete").textContent="完成這個步驟";$("#complete").onclick=nextStep;renderStep();toast("已進入近景操作")}
 function renderStep(){const t=tasks[zone],item=t.items[index];$("#stepCount").textContent="練習步驟 "+(index+1)+" / "+t.items.length;$("#stepName").textContent=item[0];$("#stepDescription").textContent=item[1];$("#stepTip").textContent="完成後再進行下一個步驟；實際操作仍以最新術科評分標準為準。";$("#previous").disabled=index===0;$("#complete").textContent=index===t.items.length-1?"完成這個區域":"完成這個步驟"}
 function nextStep(){if(index<tasks[zone].items.length-1){index++;renderStep()}else{completed[zone]=true;$("#interaction").classList.remove("open");toast("這個區域的練習完成！");zone=null}}
 function closeDialog(){if(zone!==null && $("#complete").textContent==="確定進入"){zone=null}$("#interaction").classList.remove("open")}
