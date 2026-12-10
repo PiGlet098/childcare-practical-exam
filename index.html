@@ -58,6 +58,19 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .exam-controls button:disabled{opacity:.3}
 .exam-controls button:hover:not(:disabled){color:white;transform:translateY(-2px)}
 #feedback{position:absolute;z-index:12;top:18%;left:50%;transform:translate(-50%,-8px);opacity:0;pointer-events:none;color:#fff0c8;font-size:clamp(18px,2.5vw,28px);font-weight:900;text-shadow:3px 3px 0 #263a36,0 0 14px #172723;transition:opacity .2s,transform .2s}
+/* 洗手示意動畫：以少量 SVG 圖形搭配 CSS 動作，不需額外 GIF 檔 */
+#wash-visual{position:absolute;z-index:2;top:7%;left:50%;transform:translateX(-50%);width:min( min(58vw,520px), 58vh);height:auto;max-height:43%;overflow:visible;pointer-events:none;filter:drop-shadow(4px 6px 0 rgba(20,28,23,.28))}
+#wash-visual[hidden]{display:none}
+.wash-hand-left{transform-box:fill-box;transform-origin:center;animation:washLeft .72s ease-in-out infinite alternate}
+.wash-hand-right{transform-box:fill-box;transform-origin:center;animation:washRight .72s ease-in-out infinite alternate}
+.wash-bubble{transform-box:fill-box;transform-origin:center;animation:bubbleFloat 1.3s ease-in-out infinite alternate}
+.wash-bubble:nth-of-type(2){animation-delay:.35s}
+@keyframes washLeft{from{transform:translateX(-5px) rotate(-2deg)}to{transform:translateX(7px) rotate(2deg)}}
+@keyframes washRight{from{transform:translateX(5px) rotate(2deg)}to{transform:translateX(-7px) rotate(-2deg)}}
+@keyframes bubbleFloat{from{transform:translateY(3px);opacity:.55}to{transform:translateY(-8px);opacity:1}}
+@media(orientation:portrait){#wash-visual{top:15%;width:min(76vw,360px);max-height:34%}}
+@media(max-height:480px) and (orientation:landscape){#wash-visual{top:5%;width:min(42vw,330px);max-height:40%}}
+
 #feedback.show{opacity:1;transform:translate(-50%,0)}
 #orientation{display:none}
 @media(orientation:portrait){
@@ -112,6 +125,27 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <div id="orientation">橫向畫面體驗較佳</div>
   <div id="feedback" role="status"></div>
   <section id="exam" aria-live="polite">
+   <div id="wash-visual" hidden aria-hidden="true">
+    <svg viewBox="0 0 520 250" width="100%" role="presentation">
+     <defs>
+      <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c99d"/><stop offset="1" stop-color="#d99a6d"/></linearGradient>
+      <linearGradient id="soap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/><stop offset="1" stop-color="#bfe6df" stop-opacity=".9"/></linearGradient>
+     </defs>
+     <ellipse cx="260" cy="208" rx="174" ry="17" fill="#172923" opacity=".25"/>
+     <g class="wash-hand-left" stroke="#684936" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M24 139 Q39 119 66 115 L143 103 Q160 99 172 111 L204 132 Q216 141 208 154 Q202 166 188 160 L157 146 L191 168 Q205 179 194 192 Q184 204 169 193 L137 173 L164 196 Q175 210 161 220 Q148 229 136 216 L105 191 L121 211 Q128 226 114 234 Q101 241 91 227 L54 186 Q39 169 24 166 Z" fill="url(#skin)"/>
+      <path d="M64 117 L146 105 M91 227 L54 186" fill="none" opacity=".35"/>
+     </g>
+     <g class="wash-hand-right" stroke="#684936" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M496 139 Q481 119 454 115 L377 103 Q360 99 348 111 L316 132 Q304 141 312 154 Q318 166 332 160 L363 146 L329 168 Q315 179 326 192 Q336 204 351 193 L383 173 L356 196 Q345 210 359 220 Q372 229 384 216 L415 191 L399 211 Q392 226 406 234 Q419 241 429 227 L466 186 Q481 169 496 166 Z" fill="url(#skin)"/>
+      <path d="M456 117 L374 105 M429 227 L466 186" fill="none" opacity=".35"/>
+     </g>
+     <g fill="url(#soap)" stroke="#f8f0d7" stroke-width="3">
+      <circle class="wash-bubble" cx="235" cy="86" r="17"/><circle class="wash-bubble" cx="283" cy="68" r="11"/><circle class="wash-bubble" cx="316" cy="104" r="8"/><circle class="wash-bubble" cx="198" cy="105" r="8"/>
+     </g>
+     <path d="M220 123 Q260 109 300 123" fill="none" stroke="#fff8dc" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+    </svg>
+   </div>
    <div class="exam-content">
     <div class="exam-top"><strong id="exam-title"></strong><span id="step-progress"></span></div>
     <h2 id="step-name"></h2>
@@ -181,6 +215,7 @@ function renderStep(){
  $("#exam-title").textContent=tasks[activeZone].title;
  $("#step-progress").textContent="STEP "+String(step+1).padStart(2,"0")+" / "+String(list.length).padStart(2,"0");
  $("#step-name").textContent=item[0];$("#step-description").textContent=item[1];
+ $("#wash-visual").hidden=!(activeZone==="wash" && step===0);
  $("#previous").disabled=step===0;
  $("#next").textContent=step===list.length-1?"完成本區挑戰 ✓":"完成步驟 →";
 }
